@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_grey">
+
+    <!-- Root Scrollable Area: Constrained between top and bottom navigation -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/home_scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="100dp">
+
+            <!-- Background Gradient Header -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:background="@drawable/gradient_bg" />
+
+            <!-- Main Content Container -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-220dp"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <TextView
+                    android:id="@+id/volunteer_name_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Hi, Volunteer"
+                    android:textColor="@color/white"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.8"
+                    android:text="Ready to be a Genie today?"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <!-- Impact Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="32dp"
+                    app:cardCornerRadius="32dp"
+                    app:cardElevation="8dp">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@android:drawable/btn_star_big_on"
+                            app:tint="@color/soft_pink" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:background="#99000000"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Community Story"
+                                android:textColor="@color/primary_pink"
+                                android:textStyle="bold"
+                                android:textSize="14sp" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Making wishes come true, one gift at a time."
+                                android:textColor="@color/white"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="40dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Explore Categories"
+                    android:textColor="@color/text_black"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:columnCount="2">
+
+                    <!-- Toys -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cat_toys"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="2dp">
+                        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <FrameLayout android:background="@drawable/badge_background_white" android:backgroundTint="@color/soft_blue" android:padding="12dp" android:layout_width="56dp" android:layout_height="56dp">
+                                <ImageView android:src="@android:drawable/ic_menu_gallery" app:tint="@color/primary_blue" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                            </FrameLayout>
+                            <TextView android:text="Toys" android:textStyle="bold" android:layout_marginTop="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Stationery -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cat_stationery"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="2dp">
+                        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <FrameLayout android:background="@drawable/badge_background_white" android:backgroundTint="#FFF3E0" android:padding="12dp" android:layout_width="56dp" android:layout_height="56dp">
+                                <ImageView android:src="@android:drawable/ic_menu_edit" app:tint="@color/pending_orange" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                            </FrameLayout>
+                            <TextView android:text="Stationery" android:textStyle="bold" android:layout_marginTop="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Books -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cat_books"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="2dp">
+                        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <FrameLayout android:background="@drawable/badge_background_white" android:backgroundTint="@color/soft_pink" android:padding="12dp" android:layout_width="56dp" android:layout_height="56dp">
+                                <ImageView android:src="@android:drawable/ic_menu_agenda" app:tint="@color/primary_pink" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                            </FrameLayout>
+                            <TextView android:text="Books" android:textStyle="bold" android:layout_marginTop="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Sports -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cat_sports"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="2dp">
+                        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <FrameLayout android:background="@drawable/badge_background_white" android:backgroundTint="#E1F5FE" android:padding="12dp" android:layout_width="56dp" android:layout_height="56dp">
+                                <ImageView android:src="@android:drawable/btn_star_big_on" app:tint="#0288D1" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                            </FrameLayout>
+                            <TextView android:text="Sports" android:textStyle="bold" android:layout_marginTop="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Clothes -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cat_clothes"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="2dp">
+                        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <FrameLayout android:background="@drawable/badge_background_white" android:backgroundTint="#F3E5F5" android:padding="12dp" android:layout_width="56dp" android:layout_height="56dp">
+                                <ImageView android:src="@android:drawable/ic_menu_myplaces" app:tint="#7B1FA2" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                            </FrameLayout>
+                            <TextView android:text="Clothes" android:textStyle="bold" android:layout_marginTop="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </GridLayout>
+
+                <!-- Management Section (My Contributions Card) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="40dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Management"
+                    android:textColor="@color/text_black"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardMyContributions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="20dp">
+
+                        <FrameLayout
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/badge_background_white"
+                            android:padding="10dp"
+                            android:backgroundTint="@color/soft_pink"
+                            android:layout_gravity="center">
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:src="@android:drawable/ic_menu_agenda"
+                                app:tint="@color/primary_pink" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="20dp"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="My Contributions"
+                            android:textColor="@color/text_black"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@android:drawable/ic_media_next"
+                            app:tint="@color/text_grey" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Fixed Bottom Navigation (Stays at the bottom) -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        app:itemIconTint="@color/primary_pink"
+        app:itemTextColor="@color/primary_pink"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:menu="@menu/volunteer_bottom_menu" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
